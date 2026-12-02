@@ -24,7 +24,7 @@ FILE_IDS = {
     "llama.cpp-unlimited-svg-6gb-chunked-sam.patch": "1qRAn4twaYFoQCkn4F1fMNwjU4Pi0qdCv",
     "Unlimited-SVG.imatrix": "1FMaXHMD0BDYVIV221WqRwVkiKtAVosLH",
     "mmproj-Unlimited-SVG-Q8_0.gguf": "1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i",
-    "Unlimited-SVG-Q4_K_M.gguf": "",
+    "Unlimited-SVG-Q4_K_M.gguf": "1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP",
     "Unlimited-SVG-Q5_K_M.gguf": "",
     "Unlimited-SVG-IQ4_XS.gguf": "",
     "mmproj-Unlimited-SVG-BF16.gguf": "",

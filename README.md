@@ -106,7 +106,7 @@ All imatrix-calibrated GGUF weights, vision projectors (`mmproj`), calibration d
 | File | Size | Peak VRAM (16K) | 4-Img SSIM | Recommended Use | Download |
 |---|---:|---:|---:|---|---|
 | `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | *(required)* | Lossless | **Required vision encoder** for all 6GB setups | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
-| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **Recommended default** for 6GB RTX laptops | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
+| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **Recommended default** for 6GB RTX laptops | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
 | `Unlimited-SVG-Q5_K_M.gguf` | 2.1 GB | **4.31 GiB** | **0.9675** | **Max quality** on 6GB–8GB GPUs | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
 | `Unlimited-SVG-IQ4_XS.gguf` | 1.6 GB | **3.79 GiB** | 0.9361 | Tightest 6GB / 4GB VRAM budgets | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
 | `mmproj-Unlimited-SVG-BF16.gguf` | 828 MB | +348 MB | Reference | Unquantized BF16 vision encoder | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |

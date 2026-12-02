@@ -108,7 +108,7 @@ Batch=1 解码完全受显存带宽支配（RTX 4090 桌面版 `1,008 GB/s`）�
 | 文件名 | 大小 | 16K 峰值显存 | 4 图 SSIM | 推荐用途 | 下载链接 |
 |---|---:|---:|---:|---|---|
 | `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | *(必选)* | 无损 | **6GB 必选视觉编码器**（较 BF16 省 348 MB） | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
-| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **6GB 笔记本首选**（速度/显存/精度最佳平衡） | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
+| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **6GB 笔记本首选**（速度/显存/精度最佳平衡） | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
 | `Unlimited-SVG-Q5_K_M.gguf` | 2.1 GB | **4.31 GiB** | **0.9675** | **6GB–8GB 极致画质首选** | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
 | `Unlimited-SVG-IQ4_XS.gguf` | 1.6 GB | **3.79 GiB** | 0.9361 | 显存最紧张的 6GB / 4GB 场景 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
 | `mmproj-Unlimited-SVG-BF16.gguf` | 828 MB | +348 MB | 参考版 | 未量化 BF16 视觉编码器 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
