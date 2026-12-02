@@ -1,6 +1,6 @@
 ![Unlimited-SVG-Flash — 6GB 显存 860 tok/s 图像转 SVG 极速优化套件](assets/banner.png)
 
-# Unlimited-SVG-Flash
+# <img src="assets/logo.svg" width="32" align="absmiddle" alt="Unlimited-SVG-Flash 图标" /> Unlimited-SVG-Flash
 
 [English](README.md) · 简体中文
 

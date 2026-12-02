@@ -1,6 +1,6 @@
 ![Unlimited-SVG-Flash — 6GB VRAM, 860 tok/s Image-to-SVG Optimization Suite](assets/banner.png)
 
-# Unlimited-SVG-Flash
+# <img src="assets/logo.svg" width="32" align="absmiddle" alt="Unlimited-SVG-Flash icon" /> Unlimited-SVG-Flash
 
 English · [简体中文](README.zh-CN.md)
 

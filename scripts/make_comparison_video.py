@@ -264,7 +264,7 @@ def paste_cursor(frame, canvas_x, canvas_y, cx, cy, halo_rgb, pulse):
     frame.paste(CURSOR_IMG, (px - CURSOR_TIP[0], py - CURSOR_TIP[1]), CURSOR_IMG)
 
 
-def render_case(cfg: dict, official_logo: Image.Image | None) -> list[np.ndarray]:
+def render_case(cfg: dict, official_logo: Image.Image | None, flash_logo_hdr: Image.Image | None = None, flash_logo_card: Image.Image | None = None) -> list[np.ndarray]:
     tile = 316
     orig_img = fit_on_white(Path(cfg["input_img"]), box_size=tile)
     fl_stages = parse_svg_progressive_with_cursor(Path(cfg["fl_svg"]), n_stages=56, size=tile)
@@ -303,10 +303,16 @@ def render_case(cfg: dict, official_logo: Image.Image | None) -> list[np.ndarray
         frame = Image.new("RGB", (W, H), WHITE)
         draw = ImageDraw.Draw(frame)
 
-        draw.rectangle([24, 17, 28, 41], fill=TEAL)
-        draw.text((38, 15), "Unlimited-SVG-Flash", fill=INK, font=F_HEADER)
-        hw = int(draw.textlength("Unlimited-SVG-Flash", font=F_HEADER))
-        draw.text((48 + hw, 20), f"  |   {cfg['case_tag']}  ·  {cfg['title']}", fill=INK_SEC, font=F_HEADER_SUB)
+        if flash_logo_hdr is not None:
+            frame.paste(flash_logo_hdr, (24, 14), flash_logo_hdr)
+            draw.text((60, 15), "Unlimited-SVG-Flash", fill=INK, font=F_HEADER)
+            hw = int(draw.textlength("Unlimited-SVG-Flash", font=F_HEADER))
+            draw.text((70 + hw, 20), f"  |   {cfg['case_tag']}  ·  {cfg['title']}", fill=INK_SEC, font=F_HEADER_SUB)
+        else:
+            draw.rectangle([24, 17, 28, 41], fill=TEAL)
+            draw.text((38, 15), "Unlimited-SVG-Flash", fill=INK, font=F_HEADER)
+            hw = int(draw.textlength("Unlimited-SVG-Flash", font=F_HEADER))
+            draw.text((48 + hw, 20), f"  |   {cfg['case_tag']}  ·  {cfg['title']}", fill=INK_SEC, font=F_HEADER_SUB)
 
         if pace == 0.0:
             p_txt, p_bg, p_fg = "Complete", TRACK, INK_SEC
@@ -349,8 +355,12 @@ def render_case(cfg: dict, official_logo: Image.Image | None) -> list[np.ndarray
         fl_frac = 0.0 if sim_t < fl_pre else min((sim_t - fl_pre) / max(fl_tot - fl_pre, 0.01), 1.0)
         fl_active = (sim_t >= fl_pre) and (not fl_done)
         draw.rounded_rectangle([x2, card_y0, x2 + cw, card_y1], radius=12, fill=WHITE, outline=TEAL_BRIGHT if fl_done else BORDER, width=2 if fl_done else 1)
-        draw.ellipse([x2 + 16, card_y0 + 17, x2 + 24, card_y0 + 25], fill=TEAL_BRIGHT)
-        draw.text((x2 + 30, card_y0 + 13), "Unlimited-SVG-Flash", fill=INK, font=F_CARD_TITLE)
+        if flash_logo_card is not None:
+            frame.paste(flash_logo_card, (x2 + 12, card_y0 + 9), flash_logo_card)
+            draw.text((x2 + 42, card_y0 + 13), "Unlimited-SVG-Flash", fill=INK, font=F_CARD_TITLE)
+        else:
+            draw.ellipse([x2 + 16, card_y0 + 17, x2 + 24, card_y0 + 25], fill=TEAL_BRIGHT)
+            draw.text((x2 + 30, card_y0 + 13), "Unlimited-SVG-Flash", fill=INK, font=F_CARD_TITLE)
         draw_pill(draw, x2 + cw - 14, card_y0 + 11, f"{fl_vram_str} · 6GB Safe", TEAL_BG, TEAL_BD, TEAL_TXT)
         draw.line([x2 + 1, card_y0 + 42, x2 + cw - 1, card_y0 + 42], fill=DIVIDER, width=1)
         fl_img, (fl_cx, fl_cy) = sample_stage_and_cursor(fl_stages, fl_frac)
@@ -426,17 +436,20 @@ def main():
     ap = argparse.ArgumentParser(description="Render pure-white vista-style cursor + scrolling-code comparison GIFs")
     ap.add_argument("--config", required=True, help="JSON list of case specs")
     ap.add_argument("--logo", default=None, help="Optional official logo PNG for column 3")
+    ap.add_argument("--flash-logo", default="assets/logo.png", help="Flash icon PNG for header & column 2")
     ap.add_argument("--out-dir", default="assets")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     logo = load_logo(Path(args.logo) if args.logo else None)
+    fl_hdr = load_logo(Path(args.flash_logo), target_h=28) if args.flash_logo else None
+    fl_card = load_logo(Path(args.flash_logo), target_h=24) if args.flash_logo else None
     cases = json.loads(Path(args.config).read_text(encoding="utf-8"))
 
     all_frames = []
     for cfg in cases:
-        frames = render_case(cfg, logo)
+        frames = render_case(cfg, logo, fl_hdr, fl_card)
         all_frames.extend(frames)
         save_gif_and_mp4(frames, out_dir / f"{cfg['id']}.mp4", out_dir / f"{cfg['id']}.gif")
 

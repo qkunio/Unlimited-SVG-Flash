@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+  <defs>
+    <!-- Deep obsidian squircle base with subtle architectural sheen -->
+    <linearGradient id="bgObsidian" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A1E29"/>
+      <stop offset="100%" stop-color="#0F1218"/>
+    </linearGradient>
+    <!-- Luminous emerald-teal vector nib / prism facet -->
+    <linearGradient id="tealPrism" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+    <!-- Vermilion-to-amber Flash lightning bolt (exact banner palette!) -->
+    <linearGradient id="flashBolt" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="48%" stop-color="#F95738"/>
+      <stop offset="100%" stop-color="#EA3829"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Crisp rounded squircle app icon container -->
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bgObsidian)"/>
+  <rect x="7.5" y="7.5" width="113" height="113" rx="26.5" fill="none" stroke="#2D3548" stroke-width="2"/>
+
+  <!-- Sweeping emerald-teal SVG Bezier vector ribbon / diamond prism frame -->
+  <path d="M24 88 C32 54, 48 34, 96 26 C88 46, 72 62, 34 94 Z" fill="url(#tealPrism)" opacity="0.96"/>
+  <path d="M36 98 C58 88, 84 74, 104 42 C96 76, 76 98, 42 104 Z" fill="#0F766E" opacity="0.85"/>
+
+  <!-- Crisp vector Bezier control tangent & anchor nodes (Swiss-Bauhaus nod to banner) -->
+  <line x1="28" y1="36" x2="54" y2="28" stroke="#FAF8F5" stroke-width="2.5" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="28" cy="36" r="4.5" fill="#13151A" stroke="#FAF8F5" stroke-width="2.5"/>
+  <rect x="89" y="87" width="10" height="10" rx="2" fill="#14B8A6" stroke="#FAF8F5" stroke-width="2.2"/>
+
+  <!-- Razor-sharp central Flash lightning bolt cutting cleanly across the vector ribbon -->
+  <path d="M72 19 L36 69 L59 69 L51 109 L92 56 L68 56 Z"
+        fill="url(#flashBolt)" stroke="#13151A" stroke-width="5.5" stroke-linejoin="round"/>
+  <path d="M72 19 L36 69 L59 69 L51 109 L92 56 L68 56 Z"
+        fill="url(#flashBolt)"/>
+  <!-- Subtle warm ivory highlight edge on upper lightning facet -->
+  <path d="M71 23 L43 63 L55 63 L71 23 Z" fill="#FEF3C7" opacity="0.32"/>
+</svg>
