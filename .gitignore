@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Model weights & large binaries
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.imatrix
+models/
+
+# Build & local outputs
+build/
+outputs/
+*.mp4
+.DS_Store
