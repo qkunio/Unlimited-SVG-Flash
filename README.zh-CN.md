@@ -101,29 +101,25 @@ Batch=1 解码完全受显存带宽支配（RTX 4090 桌面版 `1,008 GB/s`）�
 
 ## 量化模型包下载（Google Drive 公共链接）
 
-完整 imatrix 量化 GGUF 模型、视觉投影权重（`mmproj`）、校准矩阵、SHA-256 校验文件与 C++ 补丁已公开托管于 Google Drive：
+实测综合表现最佳的 6GB 主力 Checkpoint（`Q4_K_M` + 无损 `mmproj-Q8_0`）、SVG 校准矩阵（`imatrix`）、SHA-256 校验文件与 C++ 补丁已公开托管于 Google Drive：
 
-- **Google Drive 模型总目录：** [`Unlimited-SVG-Flash` 量化模型包](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh)
+- **Google Drive 模型目录：** [`Unlimited-SVG-Flash` 量化模型包](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh)
 
-| 文件名 | 大小 | 16K 峰值显存 | 4 图 SSIM | 推荐用途 | 下载链接 |
-|---|---:|---:|---:|---|---|
-| `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | *(必选)* | 无损 | **6GB 必选视觉编码器**（较 BF16 省 348 MB） | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
-| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **6GB 笔记本首选**（速度/显存/精度最佳平衡） | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
-| `Unlimited-SVG-Q5_K_M.gguf` | 2.1 GB | **4.31 GiB** | **0.9675** | **6GB–8GB 极致画质首选** | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-IQ4_XS.gguf` | 1.6 GB | **3.79 GiB** | 0.9361 | 显存最紧张的 6GB / 4GB 场景 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `mmproj-Unlimited-SVG-BF16.gguf` | 828 MB | +348 MB | 参考版 | 未量化 BF16 视觉编码器 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q6_K.gguf` | 2.5 GB | ~5.0 GiB | 0.9655 | 8GB+ 显卡 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q8_0.gguf` | 3.0 GB | ~5.8 GiB | 0.9647 | 8GB–12GB 近无损档 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q3_K_M.gguf` | 1.5 GB | ~3.6 GiB | — | 实验性超小体积档 | [模型目录 / 直链](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG.imatrix` | 20 MB | — | — | SVG 重要性矩阵（用于自定义重新量化） | [Google Drive](https://drive.google.com/file/d/1FMaXHMD0BDYVIV221WqRwVkiKtAVosLH/view?usp=sharing) |
-| `llama.cpp-unlimited-svg-6gb-chunked-sam.patch` | 15 KB | — | — | Query 分块 SAM 补丁（仓库 [`patches/`](patches/llama.cpp-unlimited-svg-6gb-chunked-sam.patch) 同步包含） | [Google Drive](https://drive.google.com/file/d/1qRAn4twaYFoQCkn4F1fMNwjU4Pi0qdCv/view?usp=sharing) |
-| `SHA256SUMS.txt` | 1 KB | — | — | 全套模型 SHA-256 校验值 | [Google Drive](https://drive.google.com/file/d/11TjtP30Zi9JQtywRpS9m4rXBHm1aoIqu/view?usp=sharing) |
+| 文件名 | 大小 | 说明 | 下载链接 |
+|---|---:|---|---|
+| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **综合最强 6GB 主力权重**（16K 峰值 `4.07 GiB` · 最高 `860 tok/s` · `SSIM 0.9558`） | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
+| `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | **必选视觉编码器**（相对 BF16 画质无损，省 348 MB 显存） | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
+| `Unlimited-SVG.imatrix` | 20 MB | SVG 重要性校准矩阵（可选，方便按需自定义量化 `Q5_K_M`/`IQ4_XS`） | [Google Drive](https://drive.google.com/file/d/1FMaXHMD0BDYVIV221WqRwVkiKtAVosLH/view?usp=sharing) |
+| `llama.cpp-unlimited-svg-6gb-chunked-sam.patch` | 15 KB | Query 分块 SAM 补丁（仓库 [`patches/`](patches/llama.cpp-unlimited-svg-6gb-chunked-sam.patch) 同步包含） | [Google Drive](https://drive.google.com/file/d/1qRAn4twaYFoQCkn4F1fMNwjU4Pi0qdCv/view?usp=sharing) |
+| `SHA256SUMS.txt` | 0.4 KB | SHA-256 完整性校验文件 | [Google Drive](https://drive.google.com/file/d/11TjtP30Zi9JQtywRpS9m4rXBHm1aoIqu/view?usp=sharing) |
+
+> 若需其他精度档位（如 `Q5_K_M`、`IQ4_XS`），可直接基于原模型配合本目录提供的 `Unlimited-SVG.imatrix` 使用 `llama-quantize --imatrix` 本地一键生成。
 
 一键下载并自动校验 SHA-256：
 
 ```bash
 pip install gdown requests pillow
-python scripts/download_models.py --preset recommended --out-dir models
+python scripts/download_models.py --out-dir models
 # 或一键拉取整个 Google Drive 文件夹：
 # gdown --folder https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh -O models/
 ```

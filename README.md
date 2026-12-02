@@ -99,30 +99,26 @@ Batch-1 autoregressive decoding is memory-bandwidth bound (`RTX 4090 Desktop = 1
 
 ## Quantized Model Package (Public Google Drive)
 
-All imatrix-calibrated GGUF weights, vision projectors (`mmproj`), calibration data, checksums, and the C++ patch are hosted publicly on Google Drive:
+Our best overall 6GB checkpoint (`Q4_K_M` + lossless `mmproj-Q8_0`), SVG importance matrix (`imatrix`), SHA-256 checksums, and the C++ patch are hosted publicly on Google Drive:
 
-- **Full Google Drive Folder:** [`Unlimited-SVG-Flash` Model Package](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh)
+- **Google Drive Folder:** [`Unlimited-SVG-Flash` Model Package](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh)
 
-| File | Size | Peak VRAM (16K) | 4-Img SSIM | Recommended Use | Download |
-|---|---:|---:|---:|---|---|
-| `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | *(required)* | Lossless | **Required vision encoder** for all 6GB setups | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
-| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **4.07 GiB** | 0.9558 | **Recommended default** for 6GB RTX laptops | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
-| `Unlimited-SVG-Q5_K_M.gguf` | 2.1 GB | **4.31 GiB** | **0.9675** | **Max quality** on 6GB–8GB GPUs | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-IQ4_XS.gguf` | 1.6 GB | **3.79 GiB** | 0.9361 | Tightest 6GB / 4GB VRAM budgets | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `mmproj-Unlimited-SVG-BF16.gguf` | 828 MB | +348 MB | Reference | Unquantized BF16 vision encoder | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q6_K.gguf` | 2.5 GB | ~5.0 GiB | 0.9655 | 8GB+ GPUs | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q8_0.gguf` | 3.0 GB | ~5.8 GiB | 0.9647 | 8GB–12GB near-lossless | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG-Q3_K_M.gguf` | 1.5 GB | ~3.6 GiB | — | Experimental ultra-compact | [Folder / Direct](https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh) |
-| `Unlimited-SVG.imatrix` | 20 MB | — | — | SVG importance matrix for custom quantizing | [Google Drive](https://drive.google.com/file/d/1FMaXHMD0BDYVIV221WqRwVkiKtAVosLH/view?usp=sharing) |
-| `llama.cpp-unlimited-svg-6gb-chunked-sam.patch` | 15 KB | — | — | Query-Chunked SAM C++ patch (also in [`patches/`](patches/llama.cpp-unlimited-svg-6gb-chunked-sam.patch)) | [Google Drive](https://drive.google.com/file/d/1qRAn4twaYFoQCkn4F1fMNwjU4Pi0qdCv/view?usp=sharing) |
-| `SHA256SUMS.txt` | 1 KB | — | — | Integrity checksums for all artifacts | [Google Drive](https://drive.google.com/file/d/11TjtP30Zi9JQtywRpS9m4rXBHm1aoIqu/view?usp=sharing) |
+| File | Size | Role | Download |
+|---|---:|---|---|
+| `Unlimited-SVG-Q4_K_M.gguf` | 1.9 GB | **Best 6GB Flash checkpoint** (`4.07 GiB` VRAM @ 16K · up to `860 tok/s` · `SSIM 0.9558`) | [Google Drive](https://drive.google.com/file/d/1ZLnXOYK4dLZaP5Tg20T76JEOotiyBlyP/view?usp=sharing) |
+| `mmproj-Unlimited-SVG-Q8_0.gguf` | 480 MB | **Required vision encoder** (lossless vs BF16, saves 348 MB VRAM) | [Google Drive](https://drive.google.com/file/d/1mAsUW9tqFlIy3LM056nP9aVTncgTmp9i/view?usp=sharing) |
+| `Unlimited-SVG.imatrix` | 20 MB | SVG importance matrix (optional — for custom `Q5_K_M`/`IQ4_XS` quantizing) | [Google Drive](https://drive.google.com/file/d/1FMaXHMD0BDYVIV221WqRwVkiKtAVosLH/view?usp=sharing) |
+| `llama.cpp-unlimited-svg-6gb-chunked-sam.patch` | 15 KB | Query-Chunked SAM C++ patch (also in [`patches/`](patches/llama.cpp-unlimited-svg-6gb-chunked-sam.patch)) | [Google Drive](https://drive.google.com/file/d/1qRAn4twaYFoQCkn4F1fMNwjU4Pi0qdCv/view?usp=sharing) |
+| `SHA256SUMS.txt` | 0.4 KB | SHA-256 integrity checksums | [Google Drive](https://drive.google.com/file/d/11TjtP30Zi9JQtywRpS9m4rXBHm1aoIqu/view?usp=sharing) |
 
-One-command model download with SHA-256 verification:
+> Need another quantization level (e.g. `Q5_K_M` or `IQ4_XS`)? You can generate any GGUF directly from `baidu/Unlimited-SVG` using `llama-quantize --imatrix Unlimited-SVG.imatrix`.
+
+One-command model download with automatic SHA-256 verification:
 
 ```bash
 pip install gdown requests pillow
-python scripts/download_models.py --preset recommended --out-dir models
-# Or download the entire Google Drive folder directly:
+python scripts/download_models.py --out-dir models
+# Or pull the entire folder directly:
 # gdown --folder https://drive.google.com/drive/folders/1-SvjbP7sp56D1H_qwLgMlRBkWSnDledh -O models/
 ```
 
