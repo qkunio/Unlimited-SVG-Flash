@@ -16,20 +16,20 @@
 
 ---
 
-## 动图对比：官方 BF16 原版 vs. Unlimited-SVG-Flash
+## 动图对比：Unlimited-SVG-Flash vs. 官方 BF16 原版
 
-以下 3 组对比均在 RTX 4090 实测，左侧为 `Original` 原图缩略参考与实测指标，中间为官方 [`baidu/Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) BF16 原版脚本（`infer_hf.py`，峰值 **14.1–14.2 GB**），右侧为 **Unlimited-SVG-Flash**（`Q4_K_M + mmproj-Q8_0 + Query 分块 SAM + Q8_0 KV + Top-4`，峰值 **4.07 GiB**），全部由模型原始输出 `<svg>` 经 CairoSVG 零后处理逐元素渲染：
+以下 3 组对比均在 RTX 4090 实测，**左栏为原图**、**中栏为 Unlimited-SVG-Flash**（`Q4_K_M + mmproj-Q8_0 + Query 分块 SAM + Q8_0 KV + Top-4`，峰值 **4.00–4.07 GiB**）、**右栏为官方 BF16（Baidu | ERNIE）**（峰值 **14.1 GB**；为保证 100% 公平，官方基线已修复 `infer_hf.py` 中导致畸变的 `torch.autocast` 降精度 Bug，展现官方最真实、最高画质水平）。动图实时模拟画笔光标逐笔绘制，并在下方同步滚动展示真实生成的 SVG 源码：
 
-#### Case 1 — 3D 质感角色（`8.05 s` vs `48.50 s` · **提速 6.0×** · 显存 **-71%**）
-![Case 1: 3D 质感角色 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case1_character.gif)
+#### Case 1 — 3D 质感角色（`8.05 s` vs `36.78 s` · **提速 4.6×** · 显存 **-71%**）
+![Case 1: 3D 质感角色 — 原图 vs Unlimited-SVG-Flash vs 官方 BF16](assets/case1_character.gif)
 
-#### Case 2 — 动漫贴纸与中文气泡（`7.13 s` vs `121.61 s` · **提速 17.1×** · 避开官方路由畸变）
-![Case 2: 动漫贴纸 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case2_anime.gif)
+#### Case 2 — 复杂建筑户型 CAD 图（`7.38 s` vs `48.18 s` · **提速 6.5×** · 显存 **-72%**）
+![Case 2: 建筑户型 CAD 图 — 原图 vs Unlimited-SVG-Flash vs 官方 BF16](assets/case2_floorplan.gif)
 
-#### Case 3 — 高密度双轴数据图表（`2.29 s` vs `14.36 s` · **提速 6.3×** · `1.0×` 实时竞速）
-![Case 3: 高密度数据图表 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case3_chart.gif)
+#### Case 3 — 高密度双轴数据图表（`2.29 s` vs `9.95 s` · **提速 4.3×** · `1.0×` 实时竞速）
+![Case 3: 高密度数据图表 — 原图 vs Unlimited-SVG-Flash vs 官方 BF16](assets/case3_chart.gif)
 
-> **三合一同屏高清视频（1200×528 H.264 MP4）：** [点击下载 / 观看 `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
+> **三合一同屏高清视频（1280×624 H.264 MP4）：** [点击下载 / 观看 `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
 
 ---
 

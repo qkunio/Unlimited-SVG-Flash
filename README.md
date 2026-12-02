@@ -14,20 +14,20 @@ English · [简体中文](README.zh-CN.md)
 
 ---
 
-## Side-by-Side Comparison: Official BF16 vs. Unlimited-SVG-Flash
+## Side-by-Side Comparison: Unlimited-SVG-Flash vs. Official BF16
 
-All 3 comparisons below were measured on RTX 4090 using the official [`baidu/Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) BF16 pipeline (`infer_hf.py`, **14.1–14.2 GB VRAM**) vs. **Unlimited-SVG-Flash** (`Q4_K_M + mmproj-Q8_0 + Query-Chunked SAM + Q8_0 KV + Top-4`, **4.07 GiB VRAM**), rendered directly from raw generated `<svg>` XML via CairoSVG with zero post-processing.
+All 3 comparisons below were measured on RTX 4090 with **Left = Original Input**, **Middle = Unlimited-SVG-Flash** (`Q4_K_M + mmproj-Q8_0 + Query-Chunked SAM + Q8_0 KV + Top-4`, **4.00–4.07 GiB VRAM**), and **Right = Official BF16** (`baidu/Unlimited-SVG` with true FP32 MoE routing, **14.1 GB VRAM** — we intentionally fixed HuggingFace `infer_hf.py`'s `torch.autocast` bug so the official baseline is shown at its cleanest, fairest quality). Every SVG is rendered directly from raw model output with a live stroke-tracking cursor and scrolling XML source.
 
-#### Case 1 — 3D Shaded Character (`8.05 s` vs `48.50 s` · **6.0× faster** · `-71%` VRAM)
-![Case 1: 3D Shaded Character — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case1_character.gif)
+#### Case 1 — 3D Shaded Mascot (`8.05 s` vs `36.78 s` · **4.6× faster** · `-71%` VRAM)
+![Case 1: 3D Shaded Mascot — Original vs Unlimited-SVG-Flash vs Official BF16](assets/case1_character.gif)
 
-#### Case 2 — Anime Sticker & CJK Text (`7.13 s` vs `121.61 s` · **17.1× faster** · fixes BF16 routing artifact)
-![Case 2: Anime Sticker — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case2_anime.gif)
+#### Case 2 — Architectural Floor Plan CAD (`7.38 s` vs `48.18 s` · **6.5× faster** · `-72%` VRAM)
+![Case 2: Architectural Floor Plan — Original vs Unlimited-SVG-Flash vs Official BF16](assets/case2_floorplan.gif)
 
-#### Case 3 — Dense Dual-Axis Chart (`2.29 s` vs `14.36 s` · **6.3× faster** · `1.0×` real-time race)
-![Case 3: Dense Dual-Axis Chart — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case3_chart.gif)
+#### Case 3 — Dense Dual-Axis Chart (`2.29 s` vs `9.95 s` · **4.3× faster** · `1.0×` real-time race)
+![Case 3: Dense Dual-Axis Chart — Original vs Unlimited-SVG-Flash vs Official BF16](assets/case3_chart.gif)
 
-> **Full Combined HD Video (1200×528, H.264 MP4):** [Download / Watch `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
+> **Full Combined HD Video (1280×624, H.264 MP4):** [Download / Watch `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
 
 ---
 
