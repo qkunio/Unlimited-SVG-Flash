@@ -16,13 +16,20 @@
 
 ---
 
-## 视频对比：官方 BF16 原版 vs. Unlimited-SVG-Flash
+## 动图对比：官方 BF16 原版 vs. Unlimited-SVG-Flash
 
-以下演示全部基于 RTX 4090 真实测速、进程级 `nvidia-smi` 实测显存与原始生成 `<svg>` 代码经 CairoSVG 零后处理渲染制作，依次展示：**1.0× 实时竞速与显存对比**、**多图视觉保真度对比（直观修复官方流程图拉伸畸变）**、以及 **6,300 Token 复杂城市场景逐层矢量重建**：
+以下 3 组对比均在 RTX 4090 实测，左侧为 `Original` 原图缩略参考与实测指标，中间为官方 [`baidu/Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) BF16 原版脚本（`infer_hf.py`，峰值 **14.1–14.2 GB**），右侧为 **Unlimited-SVG-Flash**（`Q4_K_M + mmproj-Q8_0 + Query 分块 SAM + Q8_0 KV + Top-4`，峰值 **4.07 GiB**），全部由模型原始输出 `<svg>` 经 CairoSVG 零后处理逐元素渲染：
 
-![官方 BF16 与 Unlimited-SVG-Flash 效果及速度对比](assets/demo_comparison.gif)
+#### Case 1 — 3D 质感角色（`8.05 s` vs `48.50 s` · **提速 6.0×** · 显存 **-71%**）
+![Case 1: 3D 质感角色 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case1_character.gif)
 
-> **高清原画视频（1280×720，24 fps H.264 MP4）：** [点击下载 / 观看 `comparison_official_vs_6gb.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_6gb.mp4)
+#### Case 2 — 动漫贴纸与中文气泡（`7.13 s` vs `121.61 s` · **提速 17.1×** · 避开官方路由畸变）
+![Case 2: 动漫贴纸 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case2_anime.gif)
+
+#### Case 3 — 高密度双轴数据图表（`2.29 s` vs `14.36 s` · **提速 6.3×** · `1.0×` 实时竞速）
+![Case 3: 高密度数据图表 — 原图 vs 官方 BF16 vs Unlimited-SVG-Flash](assets/case3_chart.gif)
+
+> **三合一同屏高清视频（1200×528 H.264 MP4）：** [点击下载 / 观看 `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
 
 ---
 

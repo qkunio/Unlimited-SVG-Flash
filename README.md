@@ -16,11 +16,18 @@ English · [简体中文](README.zh-CN.md)
 
 ## Side-by-Side Comparison: Official BF16 vs. Unlimited-SVG-Flash
 
-Real-time speed & VRAM race (2048×2048 dense chart), multi-case quality check (fixing the official BF16 `autocast` distortion bug), and a 6,300-token complex cityscape stress test — all measured on RTX 4090 and rendered directly from raw generated `<svg>` XML via CairoSVG:
+All 3 comparisons below were measured on RTX 4090 using the official [`baidu/Unlimited-SVG`](https://huggingface.co/baidu/Unlimited-SVG) BF16 pipeline (`infer_hf.py`, **14.1–14.2 GB VRAM**) vs. **Unlimited-SVG-Flash** (`Q4_K_M + mmproj-Q8_0 + Query-Chunked SAM + Q8_0 KV + Top-4`, **4.07 GiB VRAM**), rendered directly from raw generated `<svg>` XML via CairoSVG with zero post-processing.
 
-![Official BF16 vs Unlimited-SVG-Flash Video Comparison](assets/demo_comparison.gif)
+#### Case 1 — 3D Shaded Character (`8.05 s` vs `48.50 s` · **6.0× faster** · `-71%` VRAM)
+![Case 1: 3D Shaded Character — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case1_character.gif)
 
-> **Full HD Video (1280×720, 24 fps H.264 MP4):** [Download / Watch `comparison_official_vs_6gb.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_6gb.mp4)
+#### Case 2 — Anime Sticker & CJK Text (`7.13 s` vs `121.61 s` · **17.1× faster** · fixes BF16 routing artifact)
+![Case 2: Anime Sticker — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case2_anime.gif)
+
+#### Case 3 — Dense Dual-Axis Chart (`2.29 s` vs `14.36 s` · **6.3× faster** · `1.0×` real-time race)
+![Case 3: Dense Dual-Axis Chart — Original vs Official BF16 vs Unlimited-SVG-Flash](assets/case3_chart.gif)
+
+> **Full Combined HD Video (1200×528, H.264 MP4):** [Download / Watch `comparison_official_vs_flash.mp4`](https://github.com/qkunio/Unlimited-SVG-Flash/releases/download/v0.1.0/comparison_official_vs_flash.mp4)
 
 ---
 
